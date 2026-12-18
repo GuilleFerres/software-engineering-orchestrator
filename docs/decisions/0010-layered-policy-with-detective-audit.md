@@ -1,6 +1,6 @@
 # ADR-0010: Layered policy with detective audit; no single mandatory gate
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-14
 - **Source:** SEO-002 findings (E03, E05, E07, E09); SEO-003 design
 

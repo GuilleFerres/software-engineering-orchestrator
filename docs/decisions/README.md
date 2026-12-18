@@ -13,8 +13,8 @@ Format: lightweight [MADR](https://adr.github.io/madr/)-style. One decision per 
 | [0007](0007-single-developer-per-run.md) | One Developer per run initially | Accepted | D07 |
 | [0008](0008-t3-native-orchestration-over-claude-workflow.md) | T3 native orchestration, not Claude `Workflow`, as the core | Accepted | D08 |
 | [0009](0009-gitignore-atl-directory.md) | Ignore `.atl/` in Git; do not delete it | Accepted | D09 |
-| [0010](0010-layered-policy-with-detective-audit.md) | Layered policy with mandatory detective audit; no single mandatory gate | Proposed | SEO-002 / SEO-003 |
-| [0011](0011-handoff-by-commit-and-identity-from-t3.md) | Hand work over as commits; read identity from T3, not from agents | Proposed | SEO-002 / SEO-003 |
+| [0010](0010-layered-policy-with-detective-audit.md) | Layered policy with mandatory detective audit; no single mandatory gate | Accepted | SEO-002 / SEO-003 |
+| [0011](0011-handoff-by-commit-and-identity-from-t3.md) | Hand work over as commits; read identity from T3, not from agents | Accepted | SEO-002 / SEO-003 |
 
 ## Template
 

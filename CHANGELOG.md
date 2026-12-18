@@ -12,7 +12,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - Architecture notes: layer model, security layers, and open questions.
 - `.gitignore`, including the Gentle AI `.atl/` directory.
 - SEO-002 experimental validation evidence (E01–E09) and the ADR-0006 clarification about `origin`.
-- SEO-003 design: role definitions, Zod-syntax contracts, layered policy design, and proposed ADR-0010 and ADR-0011.
+- SEO-003 design: role definitions, Zod-syntax contracts, layered policy design, and ADR-0010 and ADR-0011.
 
 ### Changed
 

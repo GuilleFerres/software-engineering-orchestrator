@@ -1,6 +1,6 @@
 # ADR-0011: Hand work over as commits; read identity from T3, not from agents
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-14
 - **Source:** SEO-002 findings (E01, E02, E06, E08); SEO-003 design
 

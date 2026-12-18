@@ -7,7 +7,7 @@ Each milestone ends with a report and requires explicit human approval before th
 | SEO-000 | Capability discovery | ✅ Done — [evidence](docs/evidence/SEO-000-capability-discovery.md) |
 | SEO-001 | Repository foundations | ✅ Done (this commit) |
 | SEO-002 | Real test of delegation, permissions, and worktrees | ✅ Done — [evidence](docs/evidence/SEO-002/SUMMARY.md) |
-| SEO-003 | Architecture and contracts | In progress — design docs and ADR-0010/0011 proposed, awaiting approval |
+| SEO-003 | Architecture and contracts | ✅ Done — [roles](docs/architecture/roles.md), [contracts](docs/architecture/contracts.md), [policy design](docs/architecture/policy-design.md) |
 | SEO-004 | Policy Engine | Planned |
 | SEO-005 | Provider router | Planned |
 | SEO-006 | Orchestrator skill | Planned |
