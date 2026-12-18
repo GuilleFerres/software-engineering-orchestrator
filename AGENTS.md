@@ -24,6 +24,6 @@ Rules for every AI agent (any provider, any model) working in this repository. P
 | Evidence | Store verification results in [docs/evidence/](docs/evidence/) with date and evidence level |
 | Scope | Work only inside the current milestone (see [ROADMAP.md](ROADMAP.md)); do not start the next one without approval |
 
-## Planned stack (not installed yet)
+## Stack
 
-TypeScript · Node.js · Zod · Vitest. See [ARCHITECTURE.md](ARCHITECTURE.md#proposed-technology).
+TypeScript · Node.js · Zod · Vitest (installed in SEO-004, exact versions, install scripts disabled via `.npmrc`). Run `npm run typecheck` and `npm run test:coverage` before committing code. See [ARCHITECTURE.md](ARCHITECTURE.md#proposed-technology).

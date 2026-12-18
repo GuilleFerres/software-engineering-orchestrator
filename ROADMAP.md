@@ -8,7 +8,7 @@ Each milestone ends with a report and requires explicit human approval before th
 | SEO-001 | Repository foundations | ✅ Done (this commit) |
 | SEO-002 | Real test of delegation, permissions, and worktrees | ✅ Done — [evidence](docs/evidence/SEO-002/SUMMARY.md) |
 | SEO-003 | Architecture and contracts | ✅ Done — [roles](docs/architecture/roles.md), [contracts](docs/architecture/contracts.md), [policy design](docs/architecture/policy-design.md) |
-| SEO-004 | Policy Engine | Planned |
+| SEO-004 | Policy Engine | In progress — engine, audit logic and tests done; awaiting approval ([evidence](docs/evidence/SEO-004-policy-engine.md)) |
 | SEO-005 | Provider router | Planned |
 | SEO-006 | Orchestrator skill | Planned |
 | SEO-007 | Audit workflow | Planned |

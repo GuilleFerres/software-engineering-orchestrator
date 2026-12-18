@@ -1,6 +1,6 @@
 # Policy Design: Layered Enforcement
 
-> **Status:** design (SEO-003). Nothing is implemented. The Policy Engine arrives in SEO-004 and bypass testing in SEO-011.
+> **Status:** designed in SEO-003. Layers L1 (pre-flight) and L3 (audit logic) are implemented as pure functions in SEO-004: [`src/policy/evaluate.ts`](../../src/policy/evaluate.ts) and [`src/policy/audit.ts`](../../src/policy/audit.ts). Nothing calls T3 yet; the adapter arrives in SEO-005/006. L0, L2, and L5 are not implemented, and bypass testing is SEO-011. See [SEO-004 evidence](../evidence/SEO-004-policy-engine.md).
 
 ## Starting point
 
@@ -51,8 +51,8 @@ Evaluated in this order; the first denial wins, and any missing field denies.
 3. `(providerInstanceId, driverKind, model)` exactly matches an `allow` rule.
 4. `runtimeMode` in `allowedRuntimeModes` (never `inherit`).
 5. `isolation` in `allowedIsolation`.
-6. Run limits: active children, developers per run, nested depth (`maxNestedDepth` is checked here for orchestrator-launched tasks only).
-7. `git.baseSha` resolves locally; `baseRef` is not a remote ref.
+6. Run limits: active children, developers per run, nested depth (`maxNestedDepth` is checked here for orchestrator-launched tasks only), attempt and timeout budgets.
+7. `git.baseRef` is a full local ref; `git.baseSha` resolves locally; reviewer and QA carry a `reviewSha` that descends from `baseSha`, other roles carry none. The Git lookups are performed by the adapter and passed in as `RunState`, so the engine stays free of I/O.
 
 A denial records `PolicyDecision.deny` and the reasons. There is **no fallback**: a denied or rejected request is never retried with another provider or model.
 

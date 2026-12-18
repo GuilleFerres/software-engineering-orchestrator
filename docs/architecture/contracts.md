@@ -1,6 +1,6 @@
 # Contracts
 
-> **Status:** design (SEO-003). The code blocks are **design sketches in Zod syntax**. They are not compiled and not stored as source: Zod is not installed ([ADR-0004](../decisions/0004-reusable-package-with-skill-entry-point.md), SEO-003 scope). Implementation starts in SEO-004. Field names may change when the schemas meet a compiler.
+> **Status:** designed in SEO-003, implemented in SEO-004. The code blocks are **design sketches in Zod syntax**; the compiled source of truth is [`src/contracts/schemas.ts`](../../src/contracts/schemas.ts) and, where they differ, the source wins. Known differences: schemas use `z.strictObject` (Zod 4), the audit-record and task-result schemas are not implemented yet (SEO-005/007), and `baseRef` is restricted as described below.
 
 ## Principles
 
@@ -120,7 +120,7 @@ const TaskRequest = z.object({
 
   git: z.object({
     baseSha: Sha,                     // exact commit the work starts from
-    baseRef: z.string(),              // LOCAL ref only; no remote refs (ADR-0006 clarification)
+    baseRef: z.string(),              // full LOCAL ref only: HEAD, refs/heads/*, refs/tags/* (see below)
     reviewSha: Sha.optional(),        // reviewer/QA: the commit under review
   }).strict(),
 
@@ -144,7 +144,7 @@ const TaskRequest = z.object({
 Handoff rules (from E02, E08):
 
 - **Work is handed over as `baseSha`/`reviewSha`, never as a description of uncommitted state.** Parent uncommitted changes do not appear in a worktree (E02).
-- `baseRef` must be local. `refs/remotes/origin/*` is empty and no fetch is allowed without approval.
+- `baseRef` must be a **full local ref** (`HEAD`, `refs/heads/*`, `refs/tags/*`). Short names such as `origin/main` are ambiguous with local branches containing a slash, so they are denied rather than guessed. `refs/remotes/*` is denied, and so are `..`, `@{`, whitespace, and a leading `-`. No fetch is allowed without approval.
 - The request contains **no file contents, secrets, or credentials**; the child reads files itself from its checkout.
 - The orchestrator verifies, before sending, that `baseSha` resolves locally and (for reviewer/QA) that `reviewSha` is a descendant of `baseSha`.
 
