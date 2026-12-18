@@ -15,8 +15,10 @@ All notable changes to this project are documented here. The format follows [Kee
 - SEO-003 design: role definitions, Zod-syntax contracts, layered policy design, and ADR-0010 and ADR-0011.
 
 - SEO-004 Policy Engine: Zod contracts, effective-policy resolution (ceiling ∩ profile), pure pre-flight evaluation, and post-run audit logic, with Vitest tests at 100% coverage.
+- SEO-005 provider router: closed routing table, capability-catalog snapshot, reasoning-option translation, `checkRequested` shared with the pre-flight; ADR-0012 (accepted) and router design note.
 - Tooling: `package.json`, `tsconfig.json`, `vitest.config.ts`, `.npmrc` (`ignore-scripts`, exact versions) and a lockfile.
 
 ### Changed
 
+- `TaskRequest.requested.effort` replaced by an `options` map (matches T3 `delegate_task` target options).
 - Open questions Q1–Q8 updated from SEO-002 evidence; Q9 added.

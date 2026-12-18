@@ -15,6 +15,7 @@ Format: lightweight [MADR](https://adr.github.io/madr/)-style. One decision per 
 | [0009](0009-gitignore-atl-directory.md) | Ignore `.atl/` in Git; do not delete it | Accepted | D09 |
 | [0010](0010-layered-policy-with-detective-audit.md) | Layered policy with mandatory detective audit; no single mandatory gate | Accepted | SEO-002 / SEO-003 |
 | [0011](0011-handoff-by-commit-and-identity-from-t3.md) | Hand work over as commits; read identity from T3, not from agents | Accepted | SEO-002 / SEO-003 |
+| [0012](0012-single-route-per-role-no-fallback.md) | One route per role and profile, no fallback; the router grants nothing | Accepted | SEO-005 |
 
 ## Template
 

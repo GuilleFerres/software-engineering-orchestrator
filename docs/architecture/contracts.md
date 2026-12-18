@@ -128,7 +128,7 @@ const TaskRequest = z.object({
     providerInstanceId: z.string().min(1),
     driverKind: DriverKind,
     model: z.string().min(1),         // exact
-    effort: z.string().optional(),    // validated by T3 (E05b); provider-specific
+    options: z.record(z.string().min(1), z.union([z.string(), z.boolean()])).optional(), // T3 target options by id; {} clears inherited (documented)
     runtimeMode: RuntimeMode,
     interactionMode: InteractionMode,
     isolation: Isolation,
