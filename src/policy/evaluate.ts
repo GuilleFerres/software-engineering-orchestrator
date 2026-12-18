@@ -3,6 +3,7 @@
 // missing, unparsable or unknown is a denial.
 import { TaskRequest, type PolicyDecision } from "../contracts/schemas.js";
 import type { PolicyResolution } from "./effective.js";
+import { checkRequested } from "./requested.js";
 
 // Facts only the adapter can establish (Git lookups, run bookkeeping).
 export interface RunState {
@@ -34,30 +35,9 @@ export function evaluateRequest(policy: PolicyResolution, requestInput: unknown,
   const request = parsed.data;
   const { requested } = request;
 
-  // Belt and braces for ADR-0001: Codex is never allowed in the corporate profile,
-  // whatever the allowlist says.
-  if (policy.profileId === "corporate" && requested.driverKind === "codex") {
-    return deny("codex is forbidden in the corporate profile");
-  }
-  if (policy.forbiddenDrivers.includes(requested.driverKind)) {
-    return deny(`driver ${requested.driverKind} is forbidden`);
-  }
-
-  const sameInstance = policy.allow.filter(
-    (rule) => rule.providerInstanceId === requested.providerInstanceId && rule.driverKind === requested.driverKind,
-  );
-  if (sameInstance.length === 0) {
-    return deny("provider instance is not allowed");
-  }
-  if (!sameInstance.some((rule) => rule.model === requested.model)) {
-    return deny("model is not allowed");
-  }
-
-  if (!policy.allowedRuntimeModes.includes(requested.runtimeMode)) {
-    return deny(`runtime mode ${requested.runtimeMode} is not allowed`);
-  }
-  if (!policy.allowedIsolation.includes(requested.isolation)) {
-    return deny(`isolation ${requested.isolation} is not allowed`);
+  const denied = checkRequested(policy, requested);
+  if (denied !== null) {
+    return deny(denied);
   }
 
   const { limits } = policy;

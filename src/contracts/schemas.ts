@@ -17,6 +17,7 @@ export const RuntimeMode = z.enum(["approval-required", "auto-accept-edits", "au
 export type RuntimeMode = z.infer<typeof RuntimeMode>;
 
 export const InteractionMode = z.enum(["default", "plan"]);
+export type InteractionMode = z.infer<typeof InteractionMode>;
 export const Isolation = z.enum(["shared", "worktree"]);
 export type Isolation = z.infer<typeof Isolation>;
 
@@ -91,7 +92,9 @@ export const TaskRequest = z.strictObject({
     providerInstanceId: z.string().min(1),
     driverKind: DriverKind,
     model: z.string().min(1),
-    effort: z.string().optional(),
+    // T3 target options keyed by option id (ids vary per provider and model). An empty
+    // object clears options inherited from the parent thread (documented by T3).
+    options: z.record(z.string().min(1), z.union([z.string(), z.boolean()])).optional(),
     runtimeMode: RuntimeMode,
     interactionMode: InteractionMode,
     isolation: Isolation,
