@@ -6,3 +6,6 @@ Detailed notes that support [ARCHITECTURE.md](../../ARCHITECTURE.md).
 |------|---------|
 | [security-layers.md](security-layers.md) | Permissions vs. sandbox vs. Git isolation, and what each protects |
 | [open-questions.md](open-questions.md) | Questions that block claims of enforcement or later milestones |
+| [roles.md](roles.md) | Provider-independent role definitions, isolation, and handoff rules (SEO-003) |
+| [contracts.md](contracts.md) | Zod-syntax design of profile, ceiling, task request/result, policy decision, audit record (SEO-003) |
+| [policy-design.md](policy-design.md) | Layered enforcement: what prevents, what detects, what only asks (SEO-003) |

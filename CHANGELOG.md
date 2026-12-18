@@ -11,3 +11,12 @@ All notable changes to this project are documented here. The format follows [Kee
 - SEO-000 capability discovery evidence.
 - Architecture notes: layer model, security layers, and open questions.
 - `.gitignore`, including the Gentle AI `.atl/` directory.
+- SEO-002 experimental validation evidence (E01–E09) and the ADR-0006 clarification about `origin`.
+- SEO-003 design: role definitions, Zod-syntax contracts, layered policy design, and ADR-0010 and ADR-0011.
+
+- SEO-004 Policy Engine: Zod contracts, effective-policy resolution (ceiling ∩ profile), pure pre-flight evaluation, and post-run audit logic, with Vitest tests at 100% coverage.
+- Tooling: `package.json`, `tsconfig.json`, `vitest.config.ts`, `.npmrc` (`ignore-scripts`, exact versions) and a lockfile.
+
+### Changed
+
+- Open questions Q1–Q8 updated from SEO-002 evidence; Q9 added.

@@ -62,7 +62,7 @@ The orchestrator is a thin, deterministic coordination layer on top of T3 Code. 
 | Code Reviewer | Review the Developer's branch | `review` | worktree on Developer branch | Structured findings |
 | QA Engineer | Verify acceptance criteria | `test` | worktree on Developer branch | Per-criterion results |
 
-Isolation choices are provisional until SEO-002 verifies them.
+Detailed role definitions, contracts, and the layered policy design are in [roles](docs/architecture/roles.md), [contracts](docs/architecture/contracts.md), and [policy-design](docs/architecture/policy-design.md). SEO-002 verified that no role can be guaranteed read-only, so every role is treated as potentially writing.
 
 ## Profiles and the environment ceiling
 
