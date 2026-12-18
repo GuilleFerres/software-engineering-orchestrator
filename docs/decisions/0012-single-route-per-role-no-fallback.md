@@ -1,6 +1,6 @@
 # ADR-0012: One route per role and profile, no fallback, router grants nothing
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-18
 - **Source:** SEO-005; builds on ADR-0001, ADR-0004, ADR-0010
 
